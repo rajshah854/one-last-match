@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170e16">
+  <title>One Last Match</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#fff7f3;--muted:#d5c2ca;--pink:#f2a6b7;--rose:#d85b79;--night:#170e16;--panel:#251622;--line:#ffffff22}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#56283d 0,#241421 45%,#120c13 100%);color:var(--ink);font-family:'DM Sans',sans-serif}button{font:inherit}.shell{width:min(100% - 32px,760px);margin:auto;padding:28px 0 70px}.top{display:flex;justify-content:space-between;align-items:center;color:#f5ced7;font-size:12px;letter-spacing:.18em;text-transform:uppercase}.top .mark{font-size:20px}.screen{display:none;min-height:calc(100svh - 100px);align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:48px 8px}.screen.active{display:flex;animation:rise .7s ease both}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.eyebrow{color:var(--pink);font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:20px}.serif{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-.035em}.hero{font-size:clamp(45px,9vw,82px);line-height:1.02;margin:0 0 20px}.sub{color:var(--muted);font-size:15px;line-height:1.8;max-width:510px;margin:0 auto 28px}.heart{color:var(--pink);font-size:28px;margin:8px 0 20px}.btn{border:0;border-radius:999px;padding:15px 25px;background:linear-gradient(120deg,#f3b1bf,#d85b79);color:#2a101c;font-weight:700;cursor:pointer;box-shadow:0 10px 32px #d85b7930;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.ghost{background:#ffffff10;border:1px solid #ffffff40;color:var(--ink);box-shadow:none}.card{width:min(100%,440px);padding:26px;background:linear-gradient(145deg,#ffffff12,#ffffff05);border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 80px #0005;text-align:left}.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:linear-gradient(135deg,#6b394d,#291624);display:block;margin-bottom:22px}.photo.placeholder{display:grid;place-items:center;color:#f5c2ce;font-size:42px}.name{font-family:'Playfair Display',serif;font-size:30px;margin:0 0 7px}.tag{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--pink)}.bio{color:var(--muted);line-height:1.7;font-size:14px}.question{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,38px);margin:0 0 24px}.choices{display:grid;gap:11px}.choice{padding:15px 17px;text-align:left;border:1px solid var(--line);border-radius:14px;background:#ffffff09;color:var(--ink);cursor:pointer}.choice:hover{border-color:#f2a6b7;background:#f2a6b710}.voice{width:min(100%,440px);padding:22px;border-radius:20px;background:#ffffff0c;border:1px solid var(--line)}audio{width:100%;margin-top:10px}.tiny{font-size:12px;color:#bcaab2;line-height:1.7}.progress{height:2px;background:#ffffff20;margin:24px 0 0;border-radius:2px;overflow:hidden}.progress span{display:block;height:100%;background:var(--pink);width:0;transition:width .5s}.final{font-size:clamp(48px,10vw,92px);line-height:1.03}.signature{color:var(--pink);font-family:'Playfair Display',serif;font-size:22px;margin-top:26px}.footer{margin-top:32px;color:#a9949f;font-size:11px;letter-spacing:.1em}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><span>one last match</span><span class="mark">♥</span></header>
+    <div class="progress" aria-label="Journey progress"><span id="progress"></span></div>
+
+    <section class="screen active" data-screen="0">
+      <div class="eyebrow">A little trip down memory lane</div>
+      <h1 class="hero serif">Some stories<br>are worth a<br><em style="color:var(--pink)">second look.</em></h1>
+      <p class="sub">Ours started with a match. I have one more thing I'd love to ask you.</p>
+      <div class="heart">♥</div>
+      <button class="btn" data-next>Open your invitation</button>
+    </section>
+
+    <section class="screen" data-screen="1">
+      <div class="eyebrow">The profile that changed everything</div>
+      <div class="card">
+        <img class="photo" data-asset="profile-her.jpg" alt="A favourite photo of you" onerror="this.outerHTML='<div class=&quot;photo placeholder&quot;>♥</div>'">
+        <div class="tag">The one I kept choosing</div>
+        <h2 class="name" data-detail="herName">Your favourite person</h2>
+        <p class="bio" data-detail="profileBio">The smile I look for, the voice I never get tired of, and the person who made ordinary days feel extraordinary.</p>
+        <p class="tiny" data-detail="profileHeadline">A pretty incredible match, if you ask me.</p>
+      </div>
+      <div style="height:24px"></div><button class="btn" data-next>Continue</button>
+    </section>
+
+    <section class="screen" data-screen="2">
+      <div class="eyebrow">A moment I replay</div>
+      <img class="photo" style="width:min(100%,470px)" data-asset="our-photo.jpg" alt="A photo of the two of you" onerror="this.outerHTML='<div class=&quot;photo placeholder&quot; style=&quot;width:min(100%,470px)&quot;>♡</div>'">
+      <h2 class="hero serif" style="font-size:clamp(36px,7vw,62px)" data-detail="firstDate">The beginning of us</h2>
+      <p class="sub"><span data-detail="firstDateMemory">I didn't know then how many of my favourite memories would have you in them.</span><br><span data-detail="firstDatePlace"></span></p>
+      <button class="btn" data-next>There is more…</button>
+    </section>
+
+    <section class="screen" data-screen="3">
+      <div class="eyebrow">A very important compatibility check</div>
+      <h2 class="question">What is my favourite place to be?</h2>
+      <div class="choices" style="width:min(100%,440px)">
+        <button class="choice" data-answer="a">Anywhere the adventure takes us</button>
+        <button class="choice" data-answer="b">Somewhere with excellent food</button>
+        <button class="choice" data-answer="c">Right next to you</button>
+      </div>
+      <p class="tiny" id="answer-feedback" style="margin-top:16px;min-height:20px" aria-live="polite"></p>
+    </section>
+
+    <section class="screen" data-screen="4">
+      <div class="eyebrow">One thing I want you to hear</div>
+      <h2 class="hero serif" style="font-size:clamp(38px,7vw,62px)">From me,<br>to you.</h2>
+      <div class="voice">
+        <div class="tag" data-detail="voiceNoteCaption">A little message from my heart</div>
+        <audio controls preload="none" data-asset-audio="voice-note.mp3"><source src="assets/voice-note.mp3" type="audio/mpeg">Your browser does not support audio.</audio>
+      </div>
+      <p class="tiny" style="margin-top:17px">Take a moment. There's no rush.</p>
+      <button class="btn" data-next style="margin-top:24px">I'm ready</button>
+    </section>
+
+    <section class="screen" data-screen="5">
+      <div class="eyebrow">It's official</div>
+      <div class="heart" style="font-size:44px">♥</div>
+      <h2 class="hero serif">You have matched<br>with your <em style="color:var(--pink)">forever.</em></h2>
+      <p class="sub" data-detail="togetherLine">And I hope we keep choosing each other, every day.</p>
+      <button class="btn" data-next>It's my move</button>
+    </section>
+
+    <section class="screen" data-screen="6">
+      <div class="eyebrow">My favourite question</div>
+      <h2 class="final serif">Will you<br><em style="color:var(--pink)">marry me?</em></h2>
+      <p class="sub" data-detail="finalLine">I choose you. Today, tomorrow, and all the ordinary beautiful days after.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+        <button class="btn" id="yes">YES — let's begin forever ♥</button>
+        <button class="btn ghost" id="again">Read it again</button>
+      </div>
+      <div class="signature" data-detail="yourName">With all my love</div>
+    </section>
+
+    <section class="screen" data-screen="7">
+      <div class="heart" style="font-size:58px">♥</div>
+      <div class="eyebrow">The best match of my life</div>
+      <h2 class="hero serif">Forever<br>starts <em style="color:var(--pink)">here.</em></h2>
+      <p class="sub" data-detail="togetherDescription">Here's to a lifetime of little adventures, big dreams, and choosing each other.</p>
+      <div class="signature">♥</div>
+    </section>
+    <footer class="footer" data-detail="footer">MADE WITH LOVE · JUST FOR YOU</footer>
+  </main>
+  <script src="details.js"></script>
+  <script>
+    (()=>{
+      const screens=[...document.querySelectorAll('.screen')];let current=0;
+      const progress=document.getElementById('progress');
+      function show(n){current=Math.max(0,Math.min(n,screens.length-1));screens.forEach((s,i)=>s.classList.toggle('active',i===current));progress.style.width=(current/(screens.length-1)*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
+      document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(current+1)));
+      document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('answer-feedback').textContent=b.dataset.answer==='c'?'Correct. That has always been my answer. ♥':'A good answer. But you know it is always you. ♥';setTimeout(()=>show(current+1),950)}));
+      document.getElementById('yes').addEventListener('click',()=>show(7));
+      document.getElementById('again').addEventListener('click',()=>show(0));
+      if(window.PROPOSAL_DETAILS){const d=window.PROPOSAL_DETAILS;document.querySelectorAll('[data-detail]').forEach(el=>{const v=d[el.dataset.detail];if(v!==undefined&&v!==null)el.textContent=v});document.querySelectorAll('[data-asset]').forEach(el=>{const key=el.dataset.asset;el.src=(d.assets&&d.assets[key])||('assets/'+key)});document.querySelectorAll('[data-asset-audio]').forEach(el=>{const key=el.dataset.assetAudio;const src=(d.assets&&d.assets[key])||('assets/'+key);el.src=src;el.querySelector('source')?.setAttribute('src',src);el.load()})}
+    })();
+  </script>
+</body>
+</html>
