@@ -12,7 +12,7 @@
     :root{--ink:#fff7f3;--muted:#d5c2ca;--pink:#f2a6b7;--rose:#d85b79;--night:#170e16;--panel:#251622;--line:#ffffff22}
     *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#56283d 0,#241421 45%,#120c13 100%);color:var(--ink);font-family:'DM Sans',sans-serif}button{font:inherit}.shell{width:min(100% - 32px,760px);margin:auto;padding:28px 0 70px}.top{display:flex;justify-content:space-between;align-items:center;color:#f5ced7;font-size:12px;letter-spacing:.18em;text-transform:uppercase}.top .mark{font-size:20px}.screen{display:none;min-height:calc(100svh - 100px);align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:48px 8px}.screen.active{display:flex;animation:rise .7s ease both}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.eyebrow{color:var(--pink);font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:20px}.serif{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-.035em}.hero{font-size:clamp(45px,9vw,82px);line-height:1.02;margin:0 0 20px}.sub{color:var(--muted);font-size:15px;line-height:1.8;max-width:510px;margin:0 auto 28px}.heart{color:var(--pink);font-size:28px;margin:8px 0 20px}.btn{border:0;border-radius:999px;padding:15px 25px;background:linear-gradient(120deg,#f3b1bf,#d85b79);color:#2a101c;font-weight:700;cursor:pointer;box-shadow:0 10px 32px #d85b7930;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.ghost{background:#ffffff10;border:1px solid #ffffff40;color:var(--ink);box-shadow:none}.card{width:min(100%,440px);padding:26px;background:linear-gradient(145deg,#ffffff12,#ffffff05);border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 80px #0005;text-align:left}.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:linear-gradient(135deg,#6b394d,#291624);display:block;margin-bottom:22px}.photo.placeholder{display:grid;place-items:center;color:#f5c2ce;font-size:42px}.name{font-family:'Playfair Display',serif;font-size:30px;margin:0 0 7px}.tag{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--pink)}.bio{color:var(--muted);line-height:1.7;font-size:14px}.question{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,38px);margin:0 0 24px}.choices{display:grid;gap:11px}.choice{padding:15px 17px;text-align:left;border:1px solid var(--line);border-radius:14px;background:#ffffff09;color:var(--ink);cursor:pointer}.choice:hover{border-color:#f2a6b7;background:#f2a6b710}.voice{width:min(100%,440px);padding:22px;border-radius:20px;background:#ffffff0c;border:1px solid var(--line)}audio{width:100%;margin-top:10px}.tiny{font-size:12px;color:#bcaab2;line-height:1.7}.progress{height:2px;background:#ffffff20;margin:24px 0 0;border-radius:2px;overflow:hidden}.progress span{display:block;height:100%;background:var(--pink);width:0;transition:width .5s}.final{font-size:clamp(48px,10vw,92px);line-height:1.03}.signature{color:var(--pink);font-family:'Playfair Display',serif;font-size:22px;margin-top:26px}.footer{margin-top:32px;color:#a9949f;font-size:11px;letter-spacing:.1em}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-  </style>
+  .choice.selected{border-color:var(--pink);background:#f2a6b710}\n</style>
 </head>
 <body>
   <main class="shell">
@@ -48,14 +48,40 @@
     </section>
 
     <section class="screen" data-screen="3">
-      <div class="eyebrow">A very important compatibility check</div>
-      <h2 class="question">What is my favourite place to be?</h2>
-      <div class="choices" style="width:min(100%,440px)">
-        <button class="choice" data-answer="a">Anywhere the adventure takes us</button>
-        <button class="choice" data-answer="b">Somewhere with excellent food</button>
-        <button class="choice" data-answer="c">Right next to you</button>
+      <div class="eyebrow">A few prompts · Your turn</div>
+      <h2 class="question">Let's see how well you know our story.</h2>
+      <p class="sub">Choose an answer, write your own, or tease me. There are no wrong answers.</p>
+
+      <div class="card" data-prompt-group="q1">
+        <div class="tag">Prompt 01</div>
+        <h3 class="question">Our Hinge match was…</h3>
+        <div class="choices">
+          <button class="choice" data-answer>Clearly the algorithm's greatest achievement</button>
+          <button class="choice" data-answer>The start of my favourite love story</button>
+          <button class="choice" data-answer>A suspiciously good decision 😉</button>
+        </div>
+        <p class="tiny" data-feedback aria-live="polite"></p>
       </div>
-      <p class="tiny" id="answer-feedback" style="margin-top:16px;min-height:20px" aria-live="polite"></p>
+
+      <div class="card" data-prompt-group="q2">
+        <div class="tag">Prompt 02</div>
+        <h3 class="question">What should our next chapter include?</h3>
+        <div class="choices">
+          <button class="choice" data-answer>More adventures and passport stamps</button>
+          <button class="choice" data-answer>A home full of laughter</button>
+          <button class="choice" data-answer>All of the above, with you</button>
+        </div>
+        <p class="tiny" data-feedback aria-live="polite"></p>
+      </div>
+
+      <div class="card">
+        <div class="tag">Prompt 03 · Open answer</div>
+        <h3 class="question">What's one little thing about us that makes you smile?</h3>
+        <textarea id="answer" rows="3" placeholder="Tell me your answer…"></textarea>
+        <p class="tiny">You can tell me your answer when you reach the end.</p>
+      </div>
+
+      <button class="btn" data-next>One last thing…</button>
     </section>
 
     <section class="screen" data-screen="4">
@@ -104,7 +130,7 @@
       const progress=document.getElementById('progress');
       function show(n){current=Math.max(0,Math.min(n,screens.length-1));screens.forEach((s,i)=>s.classList.toggle('active',i===current));progress.style.width=(current/(screens.length-1)*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
       document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(current+1)));
-      document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('answer-feedback').textContent=b.dataset.answer==='c'?'Correct. That has always been my answer. ♥':'A good answer. But you know it is always you. ♥';setTimeout(()=>show(current+1),950)}));
+      document.querySelectorAll('[data-prompt-group]').forEach(group=>{group.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{group.querySelectorAll('[data-answer]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const feedback=group.querySelector('[data-feedback]');if(feedback)feedback.textContent='Answer saved in this session ♡'}))});
       document.getElementById('yes').addEventListener('click',()=>show(7));
       document.getElementById('again').addEventListener('click',()=>show(0));
       if(window.PROPOSAL_DETAILS){const d=window.PROPOSAL_DETAILS;document.querySelectorAll('[data-detail]').forEach(el=>{const v=d[el.dataset.detail];if(v!==undefined&&v!==null)el.textContent=v});document.querySelectorAll('[data-asset]').forEach(el=>{const key=el.dataset.asset;el.src=(d.assets&&d.assets[key])||('assets/'+key)});document.querySelectorAll('[data-asset-audio]').forEach(el=>{const key=el.dataset.assetAudio;const src=(d.assets&&d.assets[key])||('assets/'+key);el.src=src;el.querySelector('source')?.setAttribute('src',src);el.load()})}
