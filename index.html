@@ -12,7 +12,19 @@
     :root{--ink:#fff7f3;--muted:#d5c2ca;--pink:#f2a6b7;--rose:#d85b79;--night:#170e16;--panel:#251622;--line:#ffffff22}
     *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#56283d 0,#241421 45%,#120c13 100%);color:var(--ink);font-family:'DM Sans',sans-serif}button{font:inherit}.shell{width:min(100% - 32px,760px);margin:auto;padding:28px 0 70px}.top{display:flex;justify-content:space-between;align-items:center;color:#f5ced7;font-size:12px;letter-spacing:.18em;text-transform:uppercase}.top .mark{font-size:20px}.screen{display:none;min-height:calc(100svh - 100px);align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:48px 8px}.screen.active{display:flex;animation:rise .7s ease both}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.eyebrow{color:var(--pink);font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:20px}.serif{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-.035em}.hero{font-size:clamp(45px,9vw,82px);line-height:1.02;margin:0 0 20px}.sub{color:var(--muted);font-size:15px;line-height:1.8;max-width:510px;margin:0 auto 28px}.heart{color:var(--pink);font-size:28px;margin:8px 0 20px}.btn{border:0;border-radius:999px;padding:15px 25px;background:linear-gradient(120deg,#f3b1bf,#d85b79);color:#2a101c;font-weight:700;cursor:pointer;box-shadow:0 10px 32px #d85b7930;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.ghost{background:#ffffff10;border:1px solid #ffffff40;color:var(--ink);box-shadow:none}.card{width:min(100%,440px);padding:26px;background:linear-gradient(145deg,#ffffff12,#ffffff05);border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 80px #0005;text-align:left}.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:linear-gradient(135deg,#6b394d,#291624);display:block;margin-bottom:22px}.photo.placeholder{display:grid;place-items:center;color:#f5c2ce;font-size:42px}.name{font-family:'Playfair Display',serif;font-size:30px;margin:0 0 7px}.tag{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--pink)}.bio{color:var(--muted);line-height:1.7;font-size:14px}.question{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,38px);margin:0 0 24px}.choices{display:grid;gap:11px}.choice{padding:15px 17px;text-align:left;border:1px solid var(--line);border-radius:14px;background:#ffffff09;color:var(--ink);cursor:pointer}.choice:hover{border-color:#f2a6b7;background:#f2a6b710}.voice{width:min(100%,440px);padding:22px;border-radius:20px;background:#ffffff0c;border:1px solid var(--line)}audio{width:100%;margin-top:10px}.tiny{font-size:12px;color:#bcaab2;line-height:1.7}.progress{height:2px;background:#ffffff20;margin:24px 0 0;border-radius:2px;overflow:hidden}.progress span{display:block;height:100%;background:var(--pink);width:0;transition:width .5s}.final{font-size:clamp(48px,10vw,92px);line-height:1.03}.signature{color:var(--pink);font-family:'Playfair Display',serif;font-size:22px;margin-top:26px}.footer{margin-top:32px;color:#a9949f;font-size:11px;letter-spacing:.1em}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-  .choice.selected{border-color:var(--pink);background:#f2a6b710}\n</style>
+  .choice.selected{border-color:var(--pink);background:#f2a6b710}\n
+    .promise-menu{width:min(100%,520px);padding:26px 22px;background:linear-gradient(150deg,#ffffff12,#ffffff06);border:1px solid #ffffff2b;border-radius:24px;box-shadow:0 24px 80px #0005;text-align:left}
+    .menu-kicker{color:var(--pink);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin:8px 0 7px}
+    .menu-heading{font-family:'Playfair Display',serif;font-size:23px;font-weight:500;margin:0 0 10px;color:var(--ink)}
+    .promise-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;width:100%;padding:15px 2px;border:0;border-bottom:1px solid #ffffff18;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+    .promise-copy{display:grid;gap:8px;line-height:1.5}.promise-copy strong{font-size:14px;font-weight:500}.promise-note{font-size:13px;color:var(--muted);line-height:1.65;max-width:410px}
+    .promise-plus{color:var(--pink);font-size:22px;line-height:1;min-width:20px;text-align:center}
+    .promise-row:hover .promise-copy strong{color:#ffd7e0}
+    .menu-rule{height:1px;background:linear-gradient(90deg,#f2a6b766,#ffffff10);margin:19px 0}
+    .chef-special{margin-top:22px;padding:21px 14px 8px;text-align:center;border-top:1px solid #f2a6b766}
+    .chef-title{font-family:'Playfair Display',serif;font-size:25px;color:#fff0f2;line-height:1.25;margin:9px 0}
+    .chef-note{font-size:11px;letter-spacing:.08em;color:var(--pink)}
+</style>
 </head>
 <body>
   <main class="shell">
@@ -84,6 +96,55 @@
       <button class="btn" data-next>One last thing…</button>
     </section>
 
+    <section class="screen" data-screen="5">
+      <div class="eyebrow">A few things I promise you</div>
+      <h2 class="hero serif" style="font-size:clamp(42px,8vw,70px)">The Forever<br><em style="color:var(--pink)">Menu.</em></h2>
+      <p class="sub">Made for two. Served for a lifetime.<br>Tap a promise to see what I mean.</p>
+
+      <div class="promise-menu">
+        <div class="menu-kicker">A little something, every day</div>
+        <h3 class="menu-heading">Everyday specials</h3>
+        <button class="promise-row" type="button" data-promise aria-expanded="false">
+          <span class="promise-copy"><strong>One good morning kiss, every day.</strong><small class="promise-note" hidden>Even on the sleepy mornings, the busy ones, and all the ordinary ones in between.</small></span><span class="promise-plus">+</span>
+        </button>
+        <button class="promise-row" type="button" data-promise aria-expanded="false">
+          <span class="promise-copy"><strong>Unlimited laughter.</strong><small class="promise-note" hidden>Especially when the joke is terrible and we're the only two people laughing.</small></span><span class="promise-plus">+</span>
+        </button>
+        <button class="promise-row" type="button" data-promise aria-expanded="false">
+          <span class="promise-copy"><strong>Keep choosing each other.</strong><small class="promise-note" hidden>Not just on the big days. In the little decisions, the routines, and the everyday moments.</small></span><span class="promise-plus">+</span>
+        </button>
+
+        <div class="menu-rule"></div>
+        <div class="menu-kicker">For the adventures ahead</div>
+        <h3 class="menu-heading">The next chapter</h3>
+        <button class="promise-row" type="button" data-promise aria-expanded="false">
+          <span class="promise-copy"><strong>New places, familiar hands to hold.</strong><small class="promise-note" hidden>More firsts, more stories, more places we can one day say we discovered together.</small></span><span class="promise-plus">+</span>
+        </button>
+        <button class="promise-row" type="button" data-promise aria-expanded="false">
+          <span class="promise-copy"><strong>Your dreams are my team.</strong><small class="promise-note" hidden>I'll celebrate your wins, stand beside you through the hard bits, and always want to see you shine.</small></span><span class="promise-plus">+</span>
+        </button>
+
+        <div class="menu-rule"></div>
+        <div class="menu-kicker">Especially when life gets messy</div>
+        <h3 class="menu-heading">The comfort course</h3>
+        <button class="promise-row" type="button" data-promise aria-expanded="false">
+          <span class="promise-copy"><strong>A safe place to land.</strong><small class="promise-note" hidden>I'll listen, be patient, and make room for all of you — not just the easy days.</small></span><span class="promise-plus">+</span>
+        </button>
+        <button class="promise-row" type="button" data-promise aria-expanded="false">
+          <span class="promise-copy"><strong>Always on the same side.</strong><small class="promise-note" hidden>We may not always agree, but I'll meet the hard conversations with honesty, kindness, and a willingness to understand.</small></span><span class="promise-plus">+</span>
+        </button>
+
+        <div class="chef-special">
+          <div class="menu-kicker">Chef's special</div>
+          <div class="chef-title">One lifetime of choosing you.</div>
+          <div class="chef-note">No expiry date. No substitutions. ♥</div>
+        </div>
+      </div>
+
+      <p class="tiny" style="margin:18px 0 24px">A menu I'll keep adding to, for as long as you'll let me.</p>
+      <button class="btn" data-next>There's one more thing…</button>
+    </section>
+
     <section class="screen" data-screen="4">
       <div class="eyebrow">One thing I want you to hear</div>
       <h2 class="hero serif" style="font-size:clamp(38px,7vw,62px)">From me,<br>to you.</h2>
@@ -95,7 +156,7 @@
       <button class="btn" data-next style="margin-top:24px">I'm ready</button>
     </section>
 
-    <section class="screen" data-screen="5">
+    <section class="screen" data-screen="6">
       <div class="eyebrow">It's official</div>
       <div class="heart" style="font-size:44px">♥</div>
       <h2 class="hero serif">You have matched<br>with your <em style="color:var(--pink)">forever.</em></h2>
@@ -103,7 +164,7 @@
       <button class="btn" data-next>It's my move</button>
     </section>
 
-    <section class="screen" data-screen="6">
+    <section class="screen" data-screen="7">
       <div class="eyebrow">My favourite question</div>
       <h2 class="final serif">Will you<br><em style="color:var(--pink)">marry me?</em></h2>
       <p class="sub" data-detail="finalLine">I choose you. Today, tomorrow, and all the ordinary beautiful days after.</p>
@@ -114,7 +175,7 @@
       <div class="signature" data-detail="yourName">With all my love</div>
     </section>
 
-    <section class="screen" data-screen="7">
+    <section class="screen" data-screen="8">
       <div class="heart" style="font-size:58px">♥</div>
       <div class="eyebrow">The best match of my life</div>
       <h2 class="hero serif">Forever<br>starts <em style="color:var(--pink)">here.</em></h2>
@@ -131,7 +192,8 @@
       function show(n){current=Math.max(0,Math.min(n,screens.length-1));screens.forEach((s,i)=>s.classList.toggle('active',i===current));progress.style.width=(current/(screens.length-1)*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
       document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(current+1)));
       document.querySelectorAll('[data-prompt-group]').forEach(group=>{group.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{group.querySelectorAll('[data-answer]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const feedback=group.querySelector('[data-feedback]');if(feedback)feedback.textContent='Answer saved in this session ♡'}))});
-      document.getElementById('yes').addEventListener('click',()=>show(7));
+      document.querySelectorAll('[data-promise]').forEach(item=>item.addEventListener('click',()=>{const open=item.getAttribute('aria-expanded')==='true';item.setAttribute('aria-expanded',String(!open));const note=item.querySelector('.promise-note');if(note)note.hidden=open;const plus=item.querySelector('.promise-plus');if(plus)plus.textContent=open?'+':'−'}));
+      document.getElementById('yes').addEventListener('click',()=>show(8));
       document.getElementById('again').addEventListener('click',()=>show(0));
       if(window.PROPOSAL_DETAILS){const d=window.PROPOSAL_DETAILS;document.querySelectorAll('[data-detail]').forEach(el=>{const v=d[el.dataset.detail];if(v!==undefined&&v!==null)el.textContent=v});document.querySelectorAll('[data-asset]').forEach(el=>{const key=el.dataset.asset;el.src=(d.assets&&d.assets[key])||('assets/'+key)});document.querySelectorAll('[data-asset-audio]').forEach(el=>{const key=el.dataset.assetAudio;const src=(d.assets&&d.assets[key])||('assets/'+key);el.src=src;el.querySelector('source')?.setAttribute('src',src);el.load()})}
     })();
